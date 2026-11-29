@@ -9,3 +9,10 @@
 3. `./mvnw spring-boot:run` или запуск `DemoMvcApplication` из IDE.
 
 Приложение: http://localhost:8080
+
+## Структура
+
+- `ProductController` / `HomeController` — MVC
+- `GlobalExceptionHandler` — `@ControllerAdvice`
+- Thymeleaf-шаблоны в `src/main/resources/templates`
+- SQL: `scripts/init-mysql.sql`

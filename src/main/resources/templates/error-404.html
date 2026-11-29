@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title>404</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<main class="wrap">
+    <h1>Товар не найден</h1>
+    <p th:text="${errorMessage}">Сообщение</p>
+    <p><a th:href="@{/products}">К списку</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${product.name}">Товар</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<main class="wrap">
+    <p><a th:href="@{/products}">← К списку</a></p>
+    <h1 th:text="${product.name}">Название</h1>
+    <p>Категория: <span th:text="${product.category}">cat</span></p>
+    <p>Цена: <span th:text="${product.price}">0</span></p>
+    <p th:text="${product.description}">Описание</p>
+</main>
+</body>
+</html>

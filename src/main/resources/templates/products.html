@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Товары</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<main class="wrap">
+    <p>
+        <a th:href="@{/}">← На главную</a> ·
+        <a th:href="@{/products/new}">Добавить товар</a>
+    </p>
+
+    <h1 th:text="${message}">Магазин</h1>
+
+    <form method="get" th:action="@{/products}" class="filters">
+        <label>
+            Категория (@RequestParam):
+            <select name="category">
+                <option value="">все</option>
+                <option th:each="c : ${categories}"
+                        th:value="${c}"
+                        th:text="${c}"
+                        th:selected="${c == selectedCategory}"></option>
+            </select>
+        </label>
+        <button type="submit">Показать</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Цена</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${products}">
+            <td th:text="${p.id}">1</td>
+            <td th:text="${p.name}">Name</td>
+            <td th:text="${p.category}">cat</td>
+            <td th:text="${p.price}">0</td>
+            <td><a th:href="@{/products/{id}(id=${p.id})}">Открыть</a></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(products)}">Товаров нет.</p>
+</main>
+</body>
+</html>

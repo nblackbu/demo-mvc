@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Урок 7 — Spring MVC</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<main class="wrap">
+    <h1>Demo MVC — интернет-магазин</h1>
+    <p>Spring MVC + Thymeleaf.</p>
+    <ul>
+        <li><a th:href="@{/products}">Список товаров</a></li>
+        <li><a th:href="@{/products/new}">Добавить товар</a></li>
+        <li><a th:href="@{/products(category=phones)}">Фильтр: phones</a></li>
+        <li><a th:href="@{/products/2}">Несуществующий товар (404)</a></li>
+    </ul>
+</main>
+</body>
+</html>
